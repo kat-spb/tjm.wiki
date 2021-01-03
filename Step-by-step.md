@@ -1,6 +1,6 @@
 ### Install libraries
 
-`sudo apt install build-essential cmake libtiff-dev libopenjp2-7-dev libxerces-c-dev`
+`sudo apt install build-essential cmake libtiff-dev libopenjp2-7-dev libxerces-c-dev mediainfo`
 
 ### Clone asdcplib and install it to 
 
@@ -59,3 +59,7 @@
 `mkdir -p data/output_j2k`
 
 `bin/mxf -i data/input_j2k -o data/output_j2k/output.mxf`
+
+### Check the result with mediainfo tool
+
+`mediainfo data/output_j2k/output.mxf`

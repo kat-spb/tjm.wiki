@@ -8,11 +8,9 @@
 
 ### Build and install asdcplib to /usr/local
 
-`cmake ..`
-
-`make -j4`
-
-`sudo make install`
+```cmake ..
+make -j4
+sudo make install```
 
 ### Make symlinks
 

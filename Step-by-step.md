@@ -1,63 +1,56 @@
 ### Install libraries
 
-`sudo apt install build-essential cmake libtiff-dev libopenjp2-7-dev libxerces-c-dev mediainfo`
+```sudo apt install build-essential cmake libtiff-dev libopenjp2-7-dev libxerces-c-dev mediainfo```
 
 ### Clone asdcplib and install it to 
 
-`git clone https://github.com/cinecert/asdcplib.git`
+```git clone https://github.com/cinecert/asdcplib.git```
 
 ### Build and install asdcplib to /usr/local
 
 ```cmake ..
 make -j4
-sudo make install```
+sudo make install
+```
 
 ### Make symlinks
 
-`sudo ln -s /usr/local/lib/libkumu.so.2 /lib/x86_64-linux-gnu/libkumu.so.2`
-
-`sudo ln -s /usr/local/lib/libasdcp.so.2 /lib/x86_64-linux-gnu/libasdcp.so.2`
-
+```sudo ln -s /usr/local/lib/libkumu.so.2 /lib/x86_64-linux-gnu/libkumu.so.2
+sudo ln -s /usr/local/lib/libasdcp.so.2 /lib/x86_64-linux-gnu/libasdcp.so.2
+```
 ### Clone tjm
 
-`git clone https://github.com/kat-spb/tjm.git`
-
-`cd tjm`
+```git clone https://github.com/kat-spb/tjm.git
+cd tjm
+```
 
 ### Build source
 
-`mkdir -p bin`
-
-`cd src/`
-
-`gcc -Wall -Wextra -o ../bin/j2c opj/convert.c opj/converttif.c filelist.c opj.c toj2c.c -lopenjp2 -ltiff`
-
-`g++ -Wall -Wextra -o ../bin/mxf filelist.c mxf.c tomxf.c -lkumu -lasdcp`
-
-`cd ..`
+```mkdir -p bin
+cd src/
+gcc -Wall -Wextra -o ../bin/j2c opj/convert.c opj/converttif.c filelist.c opj.c toj2c.c -lopenjp2 -ltiff
+g++ -Wall -Wextra -o ../bin/mxf filelist.c mxf.c tomxf.c -lkumu -lasdcp
+cd ..
+```
 
 ### Check that all libraries found
 
-`ldd bin/j2c`
-
-`ldd bin/mxf`
+```ldd bin/j2c
+ldd bin/mxf
+```
 
 ### Prepare test data
 
-`mkdir -p data`
-
-`cp ../DTC-HDR-TIF-f-ML7_0000000.tif data/`
-
-`scripts/clone.sh data/DTC-HDR-TIF-f-ML7_0000000.tif data/input 0 10`
-
-`mkdir -p data/input_j2k`
-
-`bin/j2c -i data/input -o data/input_j2k`
-
-`mkdir -p data/output_j2k`
-
-`bin/mxf -i data/input_j2k -o data/output_j2k/output.mxf`
+```
+mkdir -p data
+cp ../DTC-HDR-TIF-f-ML7_0000000.tif data/
+scripts/clone.sh data/DTC-HDR-TIF-f-ML7_0000000.tif data/input 0 10
+mkdir -p data/input_j2k
+bin/j2c -i data/input -o data/input_j2k
+mkdir -p data/output_j2k
+bin/mxf -i data/input_j2k -o data/output_j2k/output.mxf
+```
 
 ### Check the result with mediainfo tool
 
-`mediainfo data/output_j2k/output.mxf`
+```mediainfo data/output_j2k/output.mxf```

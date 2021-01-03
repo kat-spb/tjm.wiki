@@ -58,4 +58,4 @@
 
 `mkdir -p data/output_j2k`
 
-`bin/mxf -i data/input_j2k -o data/output_j2k/`
+`bin/mxf -i data/input_j2k -o data/output_j2k/output.mxf`

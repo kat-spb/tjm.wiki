@@ -58,6 +58,7 @@ cd src/
 gcc -Wall -Wextra -o ../bin/j2c opj/convert.c opj/converttif.c filelist.c opj.c toj2c.c -lopenjp2 -ltiff
 //g++ -Wall -Wextra -o ../bin/mxf filelist.c mxf.c tomxf.c -lkumu -lasdcp  --- not full solution
 g++ -Wall -o ../bin/mxf mxf_tmp.cpp -lkumu -lasdcp -las02
+g++ -Wall -Wextra -o ../bin/stream filelist.c opj.c opj/convert.c opj/converttif.c mxf.c stream.c -ltiff -lopenjp2 -lkumu -lasdcp -las02
 cd ..
 ```
 
@@ -66,6 +67,7 @@ cd ..
 ```
 ldd bin/j2c
 ldd bin/mxf
+ldd bin/stream
 ```
 
 ### Prepare test data

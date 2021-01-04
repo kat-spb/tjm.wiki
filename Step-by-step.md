@@ -39,7 +39,7 @@ cd ..
 ```
 sudo ln -s /usr/local/lib/libkumu.so.2 /lib/x86_64-linux-gnu/libkumu.so.2
 sudo ln -s /usr/local/lib/libasdcp.so.2 /lib/x86_64-linux-gnu/libasdcp.so.2
-sudo ln -s /usr/local/lib/openjp2.so.7 /lib/x86_64-linux-gnu/openjp2.so.7
+sudo ln -s /usr/local/lib/libopenjp2.so.7 /lib/x86_64-linux-gnu/libopenjp2.so.7
 ```
 
 ### Clone tjm

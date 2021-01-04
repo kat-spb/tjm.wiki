@@ -13,9 +13,24 @@ git clone https://github.com/cinecert/asdcplib.git
 ### Build and install asdcplib to /usr/local
 
 ```
+cd asdcplib
+rm -rf build; mkdir -p build; cd build
 cmake ..
 make -j4
 sudo make install
+cd ..
+```
+
+### Clone libopenjp2 and install it to /usr/local
+
+```
+git clone https://github.com/uclouvain/openjpeg.git
+cd openjpeg
+rm -rf build; mkdir -p build; cd build
+cmake ..
+make -j4
+sudo make install
+cd ..
 ```
 
 ### Make symlinks
@@ -23,7 +38,9 @@ sudo make install
 ```
 sudo ln -s /usr/local/lib/libkumu.so.2 /lib/x86_64-linux-gnu/libkumu.so.2
 sudo ln -s /usr/local/lib/libasdcp.so.2 /lib/x86_64-linux-gnu/libasdcp.so.2
+sudo ln -s /usr/local/lib/openjp2.so.7 /lib/x86_64-linux-gnu/openjp2.so.7
 ```
+
 ### Clone tjm
 
 ```
@@ -37,7 +54,8 @@ cd tjm
 mkdir -p bin
 cd src/
 gcc -Wall -Wextra -o ../bin/j2c opj/convert.c opj/converttif.c filelist.c opj.c toj2c.c -lopenjp2 -ltiff
-g++ -Wall -Wextra -o ../bin/mxf filelist.c mxf.c tomxf.c -lkumu -lasdcp
+//g++ -Wall -Wextra -o ../bin/mxf filelist.c mxf.c tomxf.c -lkumu -lasdcp  --- not full solution
+g++ -Wall -o ../bin/mxf mxf_tmp.cpp -lkumu -lasdcp -las02
 cd ..
 ```
 

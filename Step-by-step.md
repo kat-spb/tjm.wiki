@@ -39,6 +39,7 @@ cd ..
 ```
 sudo ln -s /usr/local/lib/libkumu.so.2 /lib/x86_64-linux-gnu/libkumu.so.2
 sudo ln -s /usr/local/lib/libasdcp.so.2 /lib/x86_64-linux-gnu/libasdcp.so.2
+sudo ln -s /usr/local/lib/libas02.so.2 /lib/x86_64-linux-gnu/libas02.so.2
 sudo ln -s /usr/local/lib/libopenjp2.so.7 /lib/x86_64-linux-gnu/libopenjp2.so.7
 ```
 

@@ -1,8 +1,9 @@
 ### Install libraries
 
 ```
-sudo apt install build-essential cmake libtiff-dev libopenjp2-7-dev libxerces-c-dev mediainfo
+sudo apt install build-essential cmake libtiff-dev libxerces-c-dev mediainfo
 ```
+UPD: don't use libopenjp2-7-dev, problems with the UHD
 
 ### Clone asdcplib and install it to 
 

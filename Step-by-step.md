@@ -5,11 +5,24 @@ sudo apt install build-essential cmake libtiff-dev libxerces-c-dev mediainfo
 ```
 UPD: don't use libopenjp2-7-dev, problems with the UHD
 
+### Clone tjm
+
+```
+git clone https://github.com/kat-spb/tjm.git
+cd tjm
+```
+
 ### Clone asdcplib and install it to 
 
 ```
 git clone https://github.com/cinecert/asdcplib.git
 ```
+### Update asdcplib(AS_DCP) with sources from tjm/asdcp
+
+```
+cp tjm/asdcp/*  asdcplib/src
+```
+TODO: apply patch to commit (<commit number>)
 
 ### Build and install asdcplib to /usr/local
 
@@ -43,22 +56,13 @@ sudo ln -s /usr/local/lib/libas02.so.2 /lib/x86_64-linux-gnu/libas02.so.2
 sudo ln -s /usr/local/lib/libopenjp2.so.7 /lib/x86_64-linux-gnu/libopenjp2.so.7
 ```
 
-### Clone tjm
-
-```
-git clone https://github.com/kat-spb/tjm.git
-cd tjm
-```
-
-### Build source
+### Build TJM source
 
 ```
 mkdir -p bin
 cd src/
 gcc -Wall -Wextra -o ../bin/j2c opj/convert.c opj/converttif.c filelist.c opj.c toj2c.c -lopenjp2 -ltiff
-//g++ -Wall -Wextra -o ../bin/mxf filelist.c mxf.c tomxf.c -lkumu -lasdcp  --- not full solution
-g++ -Wall -o ../bin/mxf mxf_tmp.cpp -lkumu -lasdcp -las02
-g++ -Wall -Wextra -o ../bin/stream filelist.c opj.c opj/convert.c opj/converttif.c mxf.c stream.c -ltiff -lopenjp2 -lkumu -lasdcp -las02
+g++ -Wall -Wextra -o ../bin/mxf filelist.c mxf.c tomxf.c -lkumu -lasdcp
 cd ..
 ```
 

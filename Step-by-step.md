@@ -22,7 +22,10 @@ git clone https://github.com/cinecert/asdcplib.git
 ```
 cp tjm/asdcp/*  asdcplib/src
 ```
-TODO: apply patch to commit (<commit number>)
+OR
+apply patch 
+cd asdcplib/
+patch -p1 < ../tjm/asdcp/0000-OpenWrite-descriptor.patch
 
 ### Build and install asdcplib to /usr/local
 
@@ -63,6 +66,7 @@ mkdir -p bin
 cd src/
 gcc -Wall -Wextra -o ../bin/j2c opj/convert.c opj/converttif.c filelist.c opj.c toj2c.c -lopenjp2 -ltiff
 g++ -Wall -Wextra -o ../bin/mxf filelist.c mxf.c tomxf.c -lkumu -lasdcp
+g++ -Wall -Wextra -o ../bin/mxf0 filelist.c mxf.c mxf_tmp.cpp -lkumu -lasdcp -las02
 cd ..
 ```
 

@@ -23,6 +23,7 @@ git clone https://github.com/cinecert/asdcplib.git
 ```
 cd asdcplib/
 patch -p1 < ../tjm/asdcp/0001-TCFrameRate.patch
+patch -p1 < ../tjm/asdcp/0002-FloatTCFrameRate.patch
 ```
 
 ### Build and install asdcplib to /usr/local

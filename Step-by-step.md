@@ -163,7 +163,7 @@ Other #1
 * ID                                       : 1-Material
 * Type                                     : Time code
 * Format                                   : MXF TC
-* Frame rate                               : 24.000 FPS
+* Frame rate                               : 23.976 FPS
 * Time code of first frame                 : 00:00:00:00
 * Time code settings                       : Material Package
 * Time code, striped                       : Yes
@@ -173,7 +173,7 @@ Other #2
 * ID                                       : 1-Source
 * Type                                     : Time code
 * Format                                   : MXF TC
-* Frame rate                               : 24.000 FPS
+* Frame rate                               : 23.976 FPS
 * Time code of first frame                 : 00:00:00:00
 * Time code settings                       : Source Package
 * Time code, striped                       : Yes
